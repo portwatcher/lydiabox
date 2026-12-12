@@ -172,7 +172,7 @@ Not in the interface, but used by the controller and the cell:
 The core streams the X display of the guest with WebRTC. With
 `LYDIABOX_WEBRTC_RELAY_ONLY=true` and a Cloudflare Realtime TURN key,
 both peers use the TURN relay, and the guest needs no inbound port
-([README.md](../README.md#desktop-stream-through-a-turn-relay)).
+([remote-access.md](remote-access.md#desktop-stream-through-a-turn-relay)).
 
 - Advantages: the same web UI, the takeover lease, and the computer-use
   MCP tools on the same display. Media goes from the guest to TURN to the

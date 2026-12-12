@@ -12,6 +12,53 @@ cd web && npm ci && npm run build
 
 All Go binaries build with `CGO_ENABLED=0`. Do not add CGO dependencies.
 
+Other targets and the web development server:
+
+```sh
+make build          # web UI (when npm exists), dist/lydiabox, dist/lydiabox-guest
+make build GOOS=linux GOARCH=arm64
+make release        # dist/linux-amd64 and dist/linux-arm64
+make test           # CGO_ENABLED=0 tests, then the race detector
+make lint           # go vet, gofmt, staticcheck, shellcheck
+make web-build      # rebuild only the embedded web UI
+make rootfs         # chv guest images
+make guest-image    # docker driver image
+```
+
+Runtime binary versions and checksums are pinned in
+[internal/bootstrap/manifest.json](internal/bootstrap/manifest.json).
+
+The web UI (Node.js 22 or later) runs with a proxy to a local
+`lydiabox up` on port 8080:
+
+```sh
+cd web && npm ci && npm run dev    # http://localhost:5173
+npm run typecheck && npm run lint && npm run test
+```
+
+## Layout
+
+```text
+cmd/lydiabox            host CLI and control plane (internal/cli)
+cmd/lydiabox-guest      guest daemon (internal/guest/cli)
+internal/config         configuration, validation, secrets, data directory layout
+internal/store          SQLite state database, AES-256-GCM secrets
+internal/bootstrap      runtime binary downloader, guest image fetcher
+internal/storage        JuiceFS supervisor, S3 metadata backup, WebDAV and S3 proxies, File API
+internal/agentfs        filesystem seam of the guest trees: host mount (os.Root) or guest RPC (remotefs)
+internal/vmm            VM driver interface, auto-wake and idle controller (chv, docker, instabox, guest link)
+internal/magpie         magpie supervisor, admin client, harness config wirers
+internal/harness        session manager, terminal rooms, adapters
+internal/connector      OAuth, tokens, refresh, audit, guest broker
+internal/desktop        desktop signaling relay and takeover mode
+internal/api            HTTP server, authentication, routes
+internal/cloudflare     Cloudflare API client, tunnel and Access setup, Access JWT verifier, cloudflared supervisor
+internal/guest          guest daemon: rpc, guestfs, ptymanager, x11, webrtc, mcp, credproxy, gitcred
+internal/webui          embedded web UI
+web                     React + TypeScript web workstation
+deploy                  guest initramfs and root filesystem builds
+```
+
 ## Test gates
 
 Run these checks before you send a pull request:

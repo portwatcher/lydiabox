@@ -38,7 +38,7 @@ Status legend:
 - JSON request bodies are limited to 1 MiB unless a route says otherwise.
   Unknown fields and trailing data are rejected with `400`.
 - The tenant is implicit: one process serves one tenant, `"default"` unless
-  `LYDIABOX_TENANT_ID` sets another (cell mode, see the README). No route
+  `LYDIABOX_TENANT_ID` sets another (cell mode, see [vm-drivers.md](vm-drivers.md#several-processes-on-one-host-cell-mode)). No route
   takes a tenant parameter.
 - Errors use one envelope and a stable `code`:
 

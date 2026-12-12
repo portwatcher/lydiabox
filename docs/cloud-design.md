@@ -150,7 +150,7 @@ Parallel tasks make these changes. Each change is opt-in.
 | Guest image for InstaBox | The guest root filesystem as a `linux/amd64` OCI image, which InstaBox imports as a snapshot | none |
 
 The tasks that implement these changes set the final names of settings
-and routes. [api.md](api.md) and [README.md](../README.md) document them
+and routes. [api.md](api.md) and [configuration.md](configuration.md) document them
 when they land. Section 4 gives the names as proposals.
 
 ### 3.2 Cloud repository components
@@ -172,7 +172,7 @@ metering and billing ([cloud-own-compute.md §3.1](cloud-own-compute.md#31-compo
 
 TURN is the Cloudflare Realtime TURN service. The core already mints
 short-lived credentials for it (`LYDIABOX_CLOUDFLARE_TURN_KEY_ID`,
-[README.md](../README.md#desktop-stream-through-a-turn-relay)).
+[remote-access.md](remote-access.md#desktop-stream-through-a-turn-relay)).
 
 ### 3.3 Deployment
 

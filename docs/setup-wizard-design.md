@@ -99,7 +99,7 @@ the data unless the user confirms the deletion.
 
 `lydiabox cloudflare setup` already makes the tunnel, the DNS record, the
 Access application and policy, a service token, and a TURN key
-([README](../README.md#remote-access-with-cloudflare-zero-trust)). The
+([remote-access.md](remote-access.md#remote-access-with-cloudflare-zero-trust)). The
 wizard adds the steps before it.
 
 1. **Find credentials on the laptop**, in this order: the variable

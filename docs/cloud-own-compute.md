@@ -109,7 +109,7 @@ each process uses the tenant `"default"`:
   port for WebRTC (`LYDIABOX_WEBRTC_UDP_PORT`, default 50000,
   [internal/vmm/chv/network.go](../internal/vmm/chv/network.go)).
 - `chv` needs root or `CAP_NET_ADMIN` for TAP and NAT
-  ([README.md](../README.md#cloud-hypervisor-chv-linux-with-kvm)). A cell
+  ([vm-drivers.md](vm-drivers.md#cloud-hypervisor-chv-linux-with-kvm)). A cell
   that runs as root weakens the process boundary.
 
 Section 10.3 removes these collisions. To lower the cost of dormant
