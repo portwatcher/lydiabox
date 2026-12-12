@@ -361,7 +361,10 @@ tenant. Sell "always running" as a paid option.
 ### 6.2 Trigger layer
 
 Today no work starts without a person, and a session is an interactive
-PTY. The trigger layer is new:
+PTY. The trigger layer is new. For the core,
+[personal-bot-design.md](personal-bot-design.md) replaces this section: it
+puts the scheduler and the channels in the cell and sends prompts through
+ACP.
 
 | Trigger | Entry | Action |
 | :--- | :--- | :--- |

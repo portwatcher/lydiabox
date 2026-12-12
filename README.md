@@ -25,6 +25,11 @@ for KVM hosts that the service operates.
 [docs/instabox.md](docs/instabox.md) describes the InstaBox API client
 (`internal/instabox`) and the guest image for InstaBox (Debian 13, `deploy/instabox`,
 `make instabox-image`).
+Two proposals are not implemented yet:
+[docs/personal-bot-design.md](docs/personal-bot-design.md) (schedules,
+chat channels, and memory, with a VM that sleeps when there is no work) and
+[docs/setup-wizard-design.md](docs/setup-wizard-design.md) (one command
+that installs LydiaBox on a Linux server with Cloudflare Access).
 
 ## Quick start
 
